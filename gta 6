@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Theft Auto VI — Вайс-Сити зовёт</title>
+<style>
+  :root{
+    --bg:#0b0416;
+    --pink:#ff2fb3;
+    --orange:#ff9d2e;
+    --cyan:#25e5ff;
+    --violet:#8a2be2;
+    --text:#f4ecff;
+    --muted:#b9a8d9;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',Arial,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  ::selection{background:var(--pink);color:#fff}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;width:100%;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:16px 5vw;
+    background:rgba(11,4,22,.72);backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(255,47,179,.25);
+  }
+  .logo{
+    font-weight:800;font-size:1.3rem;letter-spacing:2px;
+    background:linear-gradient(90deg,var(--pink),var(--orange));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  nav .links{display:flex;gap:26px}
+  nav a{color:var(--muted);text-decoration:none;font-size:.92rem;transition:.3s}
+  nav a:hover{color:var(--pink)}
+
+  /* ---------- HERO ---------- */
+  header{
+    min-height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    text-align:center;padding:120px 5vw 60px;position:relative;
+  }
+  .sun{
+    position:absolute;top:12%;left:50%;transform:translateX(-50%);
+    width:min(60vw,520px);height:min(60vw,520px);border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #ffd54a, var(--orange) 45%, var(--pink) 78%, transparent 79%);
+    opacity:.22;filter:blur(2px);animation:pulse 6s ease-in-out infinite;
+    pointer-events:none;
+  }
+  @keyframes pulse{50%{opacity:.32;transform:translateX(-50%) scale(1.05)}}
+  .grid-floor{
+    position:absolute;bottom:0;left:0;width:100%;height:32vh;
+    background:
+      linear-gradient(rgba(255,47,179,.18) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(37,229,255,.18) 1px, transparent 1px);
+    background-size:48px 48px;
+    transform:perspective(340px) rotateX(58deg);
+    transform-origin:bottom;
+    mask-image:linear-gradient(transparent, black 70%);
+  }
+  h1{
+    font-size:clamp(3rem,10vw,7.5rem);
+    font-weight:900;line-height:1;letter-spacing:-2px;
+    background:linear-gradient(180deg,#fff 15%,var(--pink) 55%,var(--orange) 95%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    text-shadow:0 0 60px rgba(255,47,179,.45);
+    animation:rise 1s ease-out both;
+  }
+  @keyframes rise{from{opacity:0;transform:translateY(40px)}to{opacity:1}}
+  .badge{
+    margin-top:22px;padding:10px 26px;border-radius:999px;
+    border:1px solid var(--cyan);color:var(--cyan);
+    font-size:.95rem;letter-spacing:3px;text-transform:uppercase;
+    box-shadow:0 0 18px rgba(37,229,255,.35), inset 0 0 12px rgba(37,229,255,.15);
+    animation:rise 1.2s .15s ease-out both;
+  }
+  .sub{
+    max-width:640px;margin:26px auto 0;color:var(--muted);font-size:1.1rem;
+    animation:rise 1.2s .3s ease-out both;
+  }
+  .hero-btns{margin-top:40px;display:flex;gap:18px;flex-wrap:wrap;justify-content:center;animation:rise 1.2s .45s ease-out both}
+  .btn{
+    padding:15px 38px;border-radius:999px;font-weight:700;text-decoration:none;
+    transition:.25s;font-size:1rem;
+  }
+  .btn-pink{
+    color:#fff;background:linear-gradient(90deg,var(--pink),var(--violet));
+    box-shadow:0 0 28px rgba(255,47,179,.5);
+  }
+  .btn-pink:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 44px rgba(255,47,179,.8)}
+  .btn-ghost{color:var(--cyan);border:1px solid var(--cyan)}
+  .btn-ghost:hover{background:rgba(37,229,255,.12)}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:90px 5vw;max-width:1200px;margin:0 auto}
+  .kicker{color:var(--pink);letter-spacing:4px;text-transform:uppercase;font-size:.8rem;font-weight:700}
+  h2{
+    font-size:clamp(1.8rem,4.5vw,3rem);font-weight:900;margin:10px 0 30px;
+    background:linear-gradient(90deg,#fff,var(--pink));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lead{color:var(--muted);max-width:760px;font-size:1.08rem}
+
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:44px}
+  .card{
+    background:rgba(255,255,255,.045);
+    border:1px solid rgba(255,47,179,.22);
+    border-radius:20px;padding:30px;
+    transition:.3s;position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(135deg,rgba(255,47,179,.12),transparent 55%);
+    opacity:0;transition:.3s;
+  }
+  .card:hover{transform:translateY(-6px);border-color:var(--pink);box-shadow:0 18px 44px rgba(255,47,179,.22)}
+  .card:hover::before{opacity:1}
+  .card h3{font-size:1.25rem;margin-bottom:10px;color:#fff}
+  .card p{color:var(--muted);font-size:.96rem}
+  .card .icon{font-size:2rem;margin-bottom:14px;display:block}
+
+  /* characters */
+  .chars{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px;margin-top:44px}
+  .char{
+    border-radius:24px;padding:36px;position:relative;overflow:hidden;
+    border:1px solid rgba(255,255,255,.14);
+  }
+  .char.lucia{background:linear-gradient(160deg,#3a0b52,#71114f 70%,#c2146b)}
+  .char.jason{background:linear-gradient(160deg,#04263f,#0c4a5e 70%,#0a7d84)}
+  .char h3{font-size:1.7rem;margin-bottom:6px}
+  .char .role{color:rgba(255,255,255,.75);text-transform:uppercase;letter-spacing:2px;font-size:.75rem;margin-bottom:16px}
+  .char p{color:rgba(255,255,255,.88);font-size:.98rem}
+  .char .big{position:absolute;right:-14px;bottom:-34px;font-size:8rem;opacity:.14;transform:rotate(8deg)}
+
+  /* zones table */
+  .zones{width:100%;border-collapse:collapse;margin-top:36px;font-size:.98rem}
+  .zones th{
+    text-align:left;padding:14px 16px;color:var(--cyan);
+    border-bottom:2px solid rgba(37,229,255,.4);text-transform:uppercase;letter-spacing:1px;font-size:.8rem;
+  }
+  .zones td{padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);color:var(--muted)}
+  .zones td:first-child{color:#fff;font-weight:700}
+
+  /* facts */
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px;margin-top:44px;text-align:center}
+  .fact b{font-size:2.4rem;display:block;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .fact span{color:var(--muted);font-size:.92rem}
+
+  /* faq */
+  details{
+    background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.1);
+    border-radius:14px;margin-bottom:14px;overflow:hidden;
+  }
+  summary{padding:18px 22px;cursor:pointer;font-weight:600;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:'+';float:right;color:var(--pink);font-weight:800}
+  details[open] summary::after{content:'−'}
+  details p{padding:0 22px 18px;color:var(--muted);font-size:.97rem}
+
+  /* cta */
+  .cta{
+    text-align:center;padding:80px 5vw;
+    background:linear-gradient(135deg,rgba(255,47,179,.16),rgba(37,229,255,.1));
+    border-top:1px solid rgba(255,47,179,.3);
+    border-bottom:1px solid rgba(255,47,179,.3);
+  }
+  .cta h2{margin-top:10px}
+  footer{text-align:center;padding:36px;color:var(--muted);font-size:.85rem}
+  footer a{color:var(--pink)}
+
+  .neon-line{height:2px;background:linear-gradient(90deg,transparent,var(--pink),var(--cyan),transparent);opacity:.5}
+
+  @media(max-width:640px){
+    nav .links{display:none}
+    .zones th:nth-child(2),.zones td:nth-child(2){display:none}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">GTA&nbsp;VI</div>
+  <div class="links">
+    <a href="#about">Об игре</a>
+    <a href="#heroes">Герои</a>
+    <a href="#world">Леонида</a>
+    <a href="#faq">FAQ</a>
+  </div>
+</nav>
+
+<header>
+  <div class="sun"></div>
+  <div class="grid-floor"></div>
+  <h1>GTA&nbsp;VI</h1>
+  <div class="badge">Уже в продаже · PS5 &amp; Xbox Series X|S</div>
+  <p class="sub">Вайс-Сити снова открыт. Люсия и Джейсон против криминального заговора во всём штате Леонида — самая ожидаемая игра за 13 лет уже на ваших консолях.</p>
+  <div class="hero-btns">
+    <a class="btn btn-pink" href="#buy">Купить игру</a>
+    <a class="btn btn-ghost" href="#about">Узнать больше</a>
+  </div>
+</header>
+
+<div class="neon-line"></div>
+
+<section id="about">
+  <div class="kicker">С возвращением в Вайс-Сити</div>
+  <h2>Штат Леонида ждёт</h2>
+  <p class="lead">Rockstar Games возвращается в любимый город серии — и делает его частью целого штата. Солнечные пляжи и вечеринки на курортах, болота с аллигаторами, заброшенные курорты, промзоны и национальный парк: Леонида — это сатирический портрет современной Флориды, воссозданный на новом движке.</p>
+  <div class="cards">
+    <div class="card"><span class="icon">🌴</span><h3>Огромный живой мир</h3><p>Вайс-Сити, Леонида-Кис, Грассриверс, Порт-Геллхорн, Амброзия и Маунт-Калага — на исследование уйдут десятки часов.</p></div>
+    <div class="card"><span class="icon">🎭</span><h3>История о дуэте</h3><p>Впервые в серии главные герои — пара: выбор между плохим и совсем скверным придётся делать вместе.</p></div>
+    <div class="card"><span class="icon">🎬</span><h3>Многочасовой сюжет</h3><p>Основная кампания занимает более 80 часов, а финал зависит от решений, накоплений и криминального профиля героев.</p></div>
+  </div>
+</section>
+
+<section id="heroes">
+  <div class="kicker">Бонни и Клайд нового поколения</div>
+  <h2>Знакомьтесь: Люсия и Джейсон</h2>
+  <div class="chars">
+    <div class="char lucia">
+      <h3>Люсия Каминос</h3>
+      <div class="role">Главный протагонист</div>
+      <p>После неудачного ограбления оказалась в исправительном учреждении и потеряла опеку над сыном. Выйдя под надзор, возвращается к криминальной жизни — теперь уже вместе с Джейсоном, отцом её ребёнка.</p>
+      <div class="big">🔥</div>
+    </div>
+    <div class="char jason">
+      <h3>Джейсон Дюваль</h3>
+      <div class="role">Главный протагонист</div>
+      <p>Поселился на Леонида-Кис, но спокойной жизни не вышло: работать пришлось на местных бандитов. Встреча с Люсией — шанс сорвать куш и начать всё заново.</p>
+      <div class="big">🕶️</div>
+    </div>
+  </div>
+</section>
+
+<section id="world">
+  <div class="kicker">Карта</div>
+  <h2>Шесть миров одного штата</h2>
+  <table class="zones">
+    <tr><th>Локация</th><th>Атмосфера</th><th>Чем заняться</th></tr>
+    <tr><td>Vice City</td><td>Неоновый мегаполис у моря</td><td>Ночные клубы, необычные бизнесы, городские катаклизмы</td></tr>
+    <tr><td>Leonida Keys</td><td>Курортный архипелаг</td><td>Вечеринки, яхты, дайвинг</td></tr>
+    <tr><td>Grassrivers</td><td>Болотистая глубинка</td><td>Аллигаторы и южный колорит</td></tr>
+    <tr><td>Port Gellhorn</td><td>Заброшенный курорт</td><td>Локации с лучшими временами в прошлом</td></tr>
+    <tr><td>Ambrosia</td><td>Промзона и «деревня»</td><td>Атмосфера глубинки Леониды</td></tr>
+    <tr><td>Mount Kalaga</td><td>Национальный парк</td><td>Охота, рыбалка, дикая природа</td></tr>
+  </table>
+</section>
+
+<section id="facts">
+  <div class="kicker">В цифрах</div>
+  <h2>Самый большой запуск в истории</h2>
+  <div class="facts">
+    <div class="fact"><b>13 лет</b><span>ожидания номерной части</span></div>
+    <div class="fact"><b>80+ ч</b><span>сюжетной кампании</span></div>
+    <div class="fact"><b>19.11.2026</b><span>день релиза</span></div>
+    <div class="fact"><b>4K</b><span>геймплей на PS5</span></div>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="kicker">Издания</div>
+  <h2>Выберите свою версию</h2>
+  <div class="cards">
+    <div class="card"><span class="icon">💿</span><h3>Коробочное издание PS5</h3><p>Ориентировочная цена в рознице — около 9 999 ₽. В первой партии коробок — только код загрузки, полноценные диски вышли в декабре.</p></div>
+    <div class="card"><span class="icon">🎮</span><h3>Цифровая версия</h3><p>PS5 и Xbox Series X|S. Предзагрузка была доступна с 10 ноября — в полночь 19 ноября игра разблокировалась во всех регионах.</p></div>
+    <div class="card"><span class="icon">🖥️</span><h3>ПК-версия</h3><p>Официально не анонсирована. По слухам, выход возможен в первой половине 2027 года — по традиции Rockstar.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="kicker">Вопросы и ответы</div>
+  <h2>Частые вопросы</h2>
+  <details><summary>Когда вышла GTA VI?</summary><p>19 ноября 2026 года на PlayStation 5 и Xbox Series X|S. Разблокировка прошла в полночь по местному времени каждого региона.</p></details>
+  <details><summary>Когда игра выйдет на ПК?</summary><p>Официальной даты нет. Take-Two подтверждала, что перенос на ПК — намеренная стратегия; по слухам, это может случиться в первой половине 2027 года.</p></details>
+  <details><summary>Есть ли русский язык?</summary><p>Да, игра переведена на русский язык в формате субтитров.</p></details>
+  <details><summary>Есть ли GTA Online?</summary><p>На релизе полноценный онлайн-режим с собой не привезли — Rockstar анонсировала поддержку игры на годы вперёд, как и в случае с GTA V.</p></details>
+  <details><summary>Сколько концовок?</summary><p>Судьба Люсии и Джейсона зависит от решений, накопленных сбережений, отношений героев и их криминального профиля. После титров можно вернуться в мир и переиграть финал.</p></details>
+</section>
+
+<div class="cta">
+  <div class="kicker">19 ноября 2026 — релиз состоялся</div>
+  <h2>Вайс-Сити уже ждёт вас</h2>
+  <p class="lead" style="margin-bottom:34px">Садитесь за руль, наносите первый визит в Леониду и напишите свою историю — таких ещё не было в серии.</p>
+  <a class="btn btn-pink" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">Официальный сайт Rockstar</a>
+</div>
+
+<footer>
+  Фан-лендинг. Создан в образовательных целях — не является официальным сайтом Rockstar Games. Grand Theft Auto VI © Rockstar Games.
+</footer>
+
+</body>
+</html>
